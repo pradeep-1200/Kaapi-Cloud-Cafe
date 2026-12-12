@@ -1,0 +1,1182 @@
+:root {
+    --bg-espresso: #1f140f;
+    --bg-walnut: #2e1d15;
+    --bg-cream: #fbf5ec;
+    --bg-parchment: #f4eadc;
+    --bg-card: #fffaf2;
+    --ink-dark: #2a1a12;
+    --ink-muted: #6e5849;
+    --accent-roast: #8b4c2b;
+    --accent-caramel: #c97b3e;
+    --accent-gold: #e5a952;
+    --accent-sage: #587259;
+    --chalkboard: #1d2b24;
+    --border-warm: #e2d2be;
+    --shadow-warm: 0 18px 42px rgba(27, 15, 9, 0.16);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top center, #3b2419 0%, #241610 42%, #f4eadc 42.2%, #efe3d2 100%);
+    color: var(--ink-dark);
+    overflow-x: hidden;
+}
+
+/* ==================== ENTRANCE CAFE DOORS ==================== */
+.cafe-entrance {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.cafe-entrance.is-open {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.entrance-door {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background: linear-gradient(180deg, #3b2419 0%, #2b1911 100%);
+    border: 6px solid #1c100a;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.entrance-door-left {
+    left: 0;
+    transform-origin: left center;
+    border-right: 2px solid #5a3826;
+}
+
+.entrance-door-right {
+    right: 0;
+    transform-origin: right center;
+    border-left: 2px solid #5a3826;
+}
+
+.cafe-entrance.opening .entrance-door-left {
+    transform: perspective(1200px) rotateY(-88deg) translateX(-18%);
+}
+
+.cafe-entrance.opening .entrance-door-right {
+    transform: perspective(1200px) rotateY(88deg) translateX(18%);
+}
+
+.door-glass {
+    width: 72%;
+    height: 76%;
+    border-radius: 12px;
+    border: 3px solid #6b4530;
+    background: radial-gradient(circle at 50% 40%, rgba(255, 206, 134, 0.22), rgba(28, 16, 10, 0.72));
+    box-shadow: inset 0 0 30px rgba(255, 198, 118, 0.15);
+    position: relative;
+}
+
+.door-handle {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 92px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #b8823c, #f4cf84, #9c6a2a);
+    transform: translateY(-50%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.entrance-door-left .door-handle { right: 20px; }
+.entrance-door-right .door-handle { left: 20px; }
+
+.entrance-sign {
+    position: relative;
+    z-index: 2;
+    background: #1b120d;
+    border: 3px solid #d49b4b;
+    border-radius: 18px;
+    padding: 24px 36px;
+    text-align: center;
+    color: #fff4e0;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(229, 169, 82, 0.25);
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.cafe-entrance.opening .entrance-sign {
+    transform: scale(0.9) translateY(-20px);
+    opacity: 0;
+}
+
+.sign-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(229, 169, 82, 0.2);
+    border: 1px solid #e5a952;
+    color: #f8ca7a;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    text-transform: uppercase;
+    animation: neonPulse 2s ease-in-out infinite;
+}
+
+.entrance-sign h2 {
+    margin: 12px 0 6px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(24px, 3vw, 34px);
+}
+
+.entrance-sign p {
+    margin: 0;
+    font-size: 14px;
+    color: #d9c2a9;
+}
+
+/* ==================== TOP CAFE AWNING & HEADER ==================== */
+.awning-strip {
+    height: 18px;
+    width: 100%;
+    background: repeating-linear-gradient(
+        90deg,
+        #8f3f27 0px,
+        #8f3f27 36px,
+        #f7ebd9 36px,
+        #f7ebd9 72px
+    );
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    position: relative;
+    z-index: 20;
+}
+
+.cafe-header {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #fff6e8;
+    flex-wrap: wrap;
+}
+
+.brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #c97b3e, #7b3f20);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.brand-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.brand-sub {
+    font-size: 12px;
+    color: #d7bfa7;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 232, 198, 0.25);
+    background: rgba(255, 245, 230, 0.1);
+    color: #fff4e3;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pill-btn:hover {
+    background: rgba(255, 245, 230, 0.2);
+    transform: translateY(-1px);
+}
+
+.pill-btn.is-active {
+    background: rgba(229, 169, 82, 0.25);
+    border-color: #e5a952;
+    color: #ffe3ae;
+}
+
+.ai-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: rgba(88, 114, 89, 0.28);
+    border: 1px solid rgba(137, 192, 139, 0.45);
+    color: #d9f3da;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ai-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #6ee787;
+    box-shadow: 0 0 8px #6ee787;
+}
+
+/* ==================== LIVING COFFEE SHOP SCENE ==================== */
+.cafe-shell {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 20px 56px;
+}
+
+.cafe-stage {
+    position: relative;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #2b1a12;
+    border: 4px solid #4a2e20;
+    box-shadow: 0 26px 65px rgba(15, 8, 4, 0.48);
+    margin-bottom: 26px;
+}
+
+.cafe-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 360px;
+    max-height: 520px;
+}
+
+/* Weather & Lighting Modes */
+.cafe-stage.mode-rainy .window-sky-day { opacity: 0; }
+.cafe-stage.mode-rainy .window-sky-night { opacity: 1; }
+.cafe-stage.mode-rainy .sunbeams { opacity: 0.08; }
+.cafe-stage.mode-rainy .rain-layer { opacity: 1; }
+.cafe-stage.mode-rainy .lamp-halo { opacity: 0.92; }
+
+.cafe-stage.mode-sunny .window-sky-day { opacity: 1; }
+.cafe-stage.mode-sunny .window-sky-night { opacity: 0; }
+.cafe-stage.mode-sunny .sunbeams { opacity: 0.48; }
+.cafe-stage.mode-sunny .rain-layer { opacity: 0; }
+.cafe-stage.mode-sunny .lamp-halo { opacity: 0.55; }
+
+.window-sky-day, .window-sky-night, .sunbeams, .rain-layer, .lamp-halo {
+    transition: opacity 0.8s ease;
+}
+
+/* Ambient Scene Animations */
+.lamp-sway-1 {
+    transform-box: fill-box;
+    transform-origin: top center;
+    animation: gentleSway 5.5s ease-in-out infinite;
+}
+
+.lamp-sway-2 {
+    transform-box: fill-box;
+    transform-origin: top center;
+    animation: gentleSway 6.8s ease-in-out infinite reverse;
+}
+
+.plant-sway {
+    transform-box: fill-box;
+    transform-origin: top center;
+    animation: gentleSway 4.8s ease-in-out infinite;
+}
+
+.cloud-drift {
+    animation: cloudFloat 18s linear infinite;
+}
+
+.rain-drop {
+    animation: rainFall 1.1s linear infinite;
+}
+
+.rain-drop.r2 { animation-delay: 0.3s; animation-duration: 0.95s; }
+.rain-drop.r3 { animation-delay: 0.6s; animation-duration: 1.2s; }
+.rain-drop.r4 { animation-delay: 0.15s; animation-duration: 1.05s; }
+
+/* Espresso Machine Animations */
+.gauge-needle {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    transition: transform 0.5s ease;
+}
+
+.cafe-stage.state-brewing .gauge-needle {
+    animation: gaugePulse 0.6s ease-in-out infinite alternate;
+}
+
+.espresso-stream {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.cafe-stage.state-brewing .espresso-stream {
+    opacity: 1;
+    animation: pourShimmer 0.45s linear infinite;
+}
+
+.milk-stream {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.cafe-stage.state-pouring .milk-stream {
+    opacity: 1;
+}
+
+.grinder-beans {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.cafe-stage.state-grinding .grinder-beans {
+    animation: grinderShake 0.14s linear infinite;
+}
+
+.machine-steam {
+    opacity: 0;
+}
+
+.cafe-stage.state-brewing .machine-steam,
+.cafe-stage.state-pouring .machine-steam {
+    opacity: 0.85;
+    animation: steamRise 1.6s ease-out infinite;
+}
+
+/* ==================== ANIMATED BARISTA ("ARJUN") ==================== */
+#baristaGroup {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#baristaTorso {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: baristaBreathe 3.4s ease-in-out infinite;
+}
+
+#baristaHead {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: headBob 3.4s ease-in-out infinite;
+}
+
+.barista-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: eyeBlink 4.6s ease-in-out infinite;
+}
+
+#baristaArmLeft, #baristaArmRight, #milkPitcher {
+    transform-box: fill-box;
+    transform-origin: top center;
+    transition: transform 0.55s ease, opacity 0.3s ease;
+}
+
+/* Idle Barista */
+.cafe-stage.state-idle #baristaArmLeft {
+    animation: armIdleLeft 4s ease-in-out infinite;
+}
+.cafe-stage.state-idle #baristaArmRight {
+    animation: armWave 5.5s ease-in-out infinite;
+}
+.cafe-stage.state-idle #milkPitcher { opacity: 0; }
+
+/* Grinding State: Barista leans toward grinder on left */
+.cafe-stage.state-grinding #baristaGroup {
+    transform: translateX(-52px);
+}
+.cafe-stage.state-grinding #baristaArmLeft {
+    animation: grindArm 0.28s ease-in-out infinite alternate;
+}
+.cafe-stage.state-grinding #baristaArmRight {
+    transform: rotate(-18deg);
+}
+.cafe-stage.state-grinding #milkPitcher { opacity: 0; }
+
+/* Brewing State: Barista steps to espresso machine */
+.cafe-stage.state-brewing #baristaGroup {
+    transform: translateX(-18px);
+}
+.cafe-stage.state-brewing #baristaArmLeft {
+    transform: rotate(28deg) translateY(-4px);
+}
+.cafe-stage.state-brewing #baristaArmRight {
+    transform: rotate(-22deg);
+}
+.cafe-stage.state-brewing #milkPitcher { opacity: 0; }
+
+/* Pouring State: Barista pours milk into customer's cup */
+.cafe-stage.state-pouring #baristaGroup {
+    transform: translateX(34px);
+}
+.cafe-stage.state-pouring #baristaArmRight {
+    transform: rotate(-42deg) translate(-6px, -6px);
+}
+.cafe-stage.state-pouring #milkPitcher {
+    opacity: 1;
+    transform: rotate(-36deg) translate(-6px, -4px);
+}
+
+/* Serving State: Barista slides cup forward proudly */
+.cafe-stage.state-serving #baristaGroup {
+    transform: translateX(48px);
+}
+.cafe-stage.state-serving #baristaArmRight {
+    transform: rotate(-34deg) translateX(8px);
+}
+.cafe-stage.state-serving #baristaArmLeft {
+    transform: rotate(14deg);
+}
+.cafe-stage.state-serving #milkPitcher { opacity: 0; }
+
+/* Chatting State */
+.cafe-stage.state-chatting #baristaArmRight {
+    animation: chatGesture 1.1s ease-in-out infinite alternate;
+}
+.cafe-stage.state-chatting #milkPitcher { opacity: 0; }
+
+/* ==================== COUNTER SERVED CUP & STEAM ==================== */
+#servedCupGroup {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.cafe-stage.state-idle #servedCupGroup {
+    transform: translateX(0px) scale(1);
+}
+
+.cafe-stage.state-grinding #servedCupGroup,
+.cafe-stage.state-brewing #servedCupGroup {
+    transform: translateX(-65px) scale(0.92);
+}
+
+.cafe-stage.state-pouring #servedCupGroup {
+    transform: translateX(-20px) scale(0.98);
+}
+
+.cafe-stage.state-serving #servedCupGroup {
+    transform: translateX(0px) scale(1.06);
+}
+
+.cup-steam-path {
+    animation: steamRise 2.4s ease-out infinite;
+}
+.cup-steam-path.s2 { animation-delay: 0.7s; }
+.cup-steam-path.s3 { animation-delay: 1.4s; }
+
+.ice-cube-bob {
+    animation: iceBob 2.6s ease-in-out infinite;
+}
+.ice-cube-bob.i2 { animation-delay: 0.8s; }
+
+.serve-sparkle {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.cafe-stage.state-serving .serve-sparkle {
+    opacity: 1;
+    animation: sparklePop 1.2s ease-in-out infinite;
+}
+
+/* ==================== STAGE HUD OVERLAYS ==================== */
+.barista-speech {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 250, 242, 0.95);
+    color: var(--ink-dark);
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #d49b4b;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    font-size: 12.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: min(84%, 560px);
+    z-index: 6;
+}
+
+#baristaSpeechText {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.barista-speech-badge {
+    background: #8b4c2b;
+    color: #fff8ed;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+}
+
+.chalkboard-hint {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    background: rgba(29, 43, 36, 0.9);
+    color: #eef5ea;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 6;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.chalkboard-hint:hover {
+    transform: translateY(-2px);
+    background: #273b31;
+}
+
+/* ==================== WORKSPACE GRID ==================== */
+.workspace-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.card-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    box-shadow: var(--shadow-warm);
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.panel-title {
+    margin: 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 23px;
+    color: var(--ink-dark);
+}
+
+.panel-sub {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+}
+
+/* ==================== ORDER PAD CONTROLS ==================== */
+.control-group {
+    margin-bottom: 18px;
+}
+
+.control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-dark);
+    margin-bottom: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.chip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.choice-chip {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-warm);
+    background: #ffffff;
+    color: var(--ink-dark);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: center;
+}
+
+.choice-chip:hover {
+    border-color: var(--accent-caramel);
+    background: #fff6ea;
+}
+
+.choice-chip.selected {
+    background: var(--ink-dark);
+    border-color: var(--ink-dark);
+    color: #fff8ed;
+    box-shadow: 0 6px 14px rgba(42, 26, 18, 0.22);
+}
+
+.two-col-selects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.styled-select, .styled-input {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-warm);
+    background: #fff;
+    color: var(--ink-dark);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.styled-select:focus, .styled-input:focus {
+    border-color: var(--accent-roast);
+}
+
+.brew-cta {
+    width: 100%;
+    margin-top: 8px;
+    padding: 16px 20px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #8b4c2b, #5b2d16);
+    color: #fff8ed;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(91, 45, 22, 0.3);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.brew-cta:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(91, 45, 22, 0.38);
+}
+
+.brew-cta:disabled {
+    opacity: 0.68;
+    cursor: wait;
+}
+
+/* ==================== BREWING PROGRESS & TICKET ==================== */
+.brew-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.timeline-step {
+    padding: 8px 6px;
+    border-radius: 10px;
+    background: #f5ecdf;
+    border: 1px solid #e4d4bf;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    transition: all 0.3s ease;
+}
+
+.timeline-step.active {
+    background: #fff0d6;
+    border-color: #d49b4b;
+    color: #7c4217;
+    transform: translateY(-2px);
+}
+
+.timeline-step.done {
+    background: #e6f2e6;
+    border-color: #82b384;
+    color: #2f5732;
+}
+
+.ticket-card {
+    background: #fffdf9;
+    border: 1.5px dashed #cbb59a;
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+}
+
+.ticket-empty {
+    text-align: center;
+    padding: 24px 12px;
+    color: var(--ink-muted);
+}
+
+.ticket-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px dashed #dcc9b2;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+}
+
+.ticket-name {
+    margin: 0;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 22px;
+    color: var(--ink-dark);
+}
+
+.ticket-tagline {
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    font-style: italic;
+}
+
+.fav-btn {
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1.5px solid #d9c3a9;
+    background: #fff;
+    color: var(--ink-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.fav-btn.saved {
+    background: #fff0f0;
+    border-color: #d66868;
+    color: #a63232;
+}
+
+.meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.meta-badge {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: #f3e7d6;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5b3a24;
+}
+
+.ticket-section-title {
+    margin: 14px 0 6px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-roast);
+}
+
+.ticket-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.barista-note-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f7efe2;
+    border-left: 4px solid var(--accent-caramel);
+    font-size: 13.5px;
+    line-height: 1.55;
+}
+
+/* ==================== RIGHT COLUMN TABS (CHAT / CHALKBOARD / FAVORITES) ==================== */
+.tab-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-warm);
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    background: var(--ink-dark);
+    color: #fff8ed;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+/* Barista Chat */
+.chat-feed {
+    height: 250px;
+    overflow-y: auto;
+    padding: 12px;
+    border-radius: 14px;
+    background: #f7efe4;
+    border: 1px solid var(--border-warm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.chat-msg {
+    max-width: 86%;
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.chat-msg.barista {
+    align-self: flex-start;
+    background: #fffdf9;
+    border: 1px solid #e2d1bc;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-msg.user {
+    align-self: flex-end;
+    background: #6d3a21;
+    color: #fff8ed;
+    border-bottom-right-radius: 4px;
+}
+
+.quick-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.quick-chip {
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid #d9c5ae;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5a3c2a;
+    cursor: pointer;
+}
+
+.quick-chip:hover {
+    background: #fff3e1;
+}
+
+.chat-form {
+    display: flex;
+    gap: 8px;
+}
+
+.chat-send-btn {
+    padding: 0 18px;
+    border-radius: 12px;
+    border: none;
+    background: var(--accent-roast);
+    color: #fff8ed;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Chalkboard Menu & Favorites */
+.chalkboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.special-card {
+    background: var(--chalkboard);
+    color: #f3f7ee;
+    border-radius: 14px;
+    padding: 14px;
+    border: 2px solid #59412e;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.special-card:hover {
+    transform: translateY(-2px);
+    border-color: #e5a952;
+}
+
+.special-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.special-badge {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(229, 169, 82, 0.22);
+    color: #f7cf86;
+    font-weight: 700;
+}
+
+.special-price {
+    font-weight: 800;
+    color: #f8d493;
+    font-size: 13px;
+}
+
+.special-name {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 15.5px;
+    margin: 0 0 4px;
+}
+
+.special-desc {
+    margin: 0;
+    font-size: 12px;
+    color: #c7d4ca;
+    line-height: 1.45;
+}
+
+.saved-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.saved-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--border-warm);
+}
+
+.saved-item h4 {
+    margin: 0 0 3px;
+    font-size: 14.5px;
+}
+
+.saved-item p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ink-muted);
+}
+
+.mini-btn {
+    padding: 7px 12px;
+    border-radius: 9px;
+    border: 1px solid #d4b898;
+    background: #fff6ea;
+    color: var(--ink-dark);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cafe-footer {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--ink-muted);
+}
+
+/* ==================== KEYFRAMES ==================== */
+@keyframes neonPulse {
+    0%, 100% { box-shadow: 0 0 10px rgba(229, 169, 82, 0.25); }
+    50% { box-shadow: 0 0 22px rgba(229, 169, 82, 0.65); }
+}
+
+@keyframes gentleSway {
+    0%, 100% { transform: rotate(-2.2deg); }
+    50% { transform: rotate(2.2deg); }
+}
+
+@keyframes cloudFloat {
+    0% { transform: translateX(-24px); }
+    50% { transform: translateX(24px); }
+    100% { transform: translateX(-24px); }
+}
+
+@keyframes rainFall {
+    0% { transform: translate(0, -18px); opacity: 0; }
+    20% { opacity: 0.75; }
+    100% { transform: translate(-14px, 145px); opacity: 0; }
+}
+
+@keyframes baristaBreathe {
+    0%, 100% { transform: translateY(0px) scaleY(1); }
+    50% { transform: translateY(-2.5px) scaleY(1.015); }
+}
+
+@keyframes headBob {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-2px) rotate(1.4deg); }
+}
+
+@keyframes eyeBlink {
+    0%, 46%, 50%, 100% { transform: scaleY(1); }
+    48% { transform: scaleY(0.1); }
+}
+
+@keyframes armIdleLeft {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(4deg); }
+}
+
+@keyframes armWave {
+    0%, 72%, 100% { transform: rotate(0deg); }
+    78% { transform: rotate(-26deg); }
+    84% { transform: rotate(-12deg); }
+    90% { transform: rotate(-26deg); }
+}
+
+@keyframes grindArm {
+    0% { transform: rotate(10deg); }
+    100% { transform: rotate(26deg) translateY(-3px); }
+}
+
+@keyframes grinderShake {
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(1.8px, -1.2px); }
+    100% { transform: translate(-1.8px, 1px); }
+}
+
+@keyframes gaugePulse {
+    0% { transform: rotate(-35deg); }
+    100% { transform: rotate(42deg); }
+}
+
+@keyframes pourShimmer {
+    0%, 100% { opacity: 0.95; }
+    50% { opacity: 0.62; }
+}
+
+@keyframes chatGesture {
+    0% { transform: rotate(-8deg); }
+    100% { transform: rotate(-28deg); }
+}
+
+@keyframes steamRise {
+    0% { transform: translateY(6px) scaleX(0.95); opacity: 0; }
+    30% { opacity: 0.75; }
+    100% { transform: translateY(-32px) scaleX(1.15); opacity: 0; }
+}
+
+@keyframes iceBob {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-3px) rotate(6deg); }
+}
+
+@keyframes sparklePop {
+    0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.5; }
+    50% { transform: scale(1.18) rotate(22deg); opacity: 1; }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 980px) {
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .chip-grid,
+    .two-col-selects,
+    .chalkboard-grid,
+    .brew-timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .barista-speech {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+}
